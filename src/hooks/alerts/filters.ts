@@ -43,20 +43,18 @@ export function useAlertsOverviewFiltersData() {
 
 export function useAlertsOverviewFiltersActions() {
   const { initPagination } = useAlertsOverviewPaginationInit()
-  const { resetFilters, toggleFilterKeys, toggleGroup } =
-    useAlertsOverviewFiltersStore(
-      useShallow((state) => ({
-        resetFilters: () => {
-          initPagination([])
-          state.resetFilters()
-        },
-        toggleFilterKeys: (keys: FilterKeys) => (ids: Array<string>) => {
-          initPagination([])
-          state.toggleFilterKeys(keys)(ids)
-        },
-        toggleGroup: state.toggleGroup,
-      }))
-    )
+  const resetFilters = () => {
+  initPagination([])
+  useAlertsOverviewFiltersStore.getState().resetFilters()
+  }
+
+  const toggleFilterKeys = (keys: FilterKeys) => (ids: string[]) => {
+  initPagination([])
+  useAlertsOverviewFiltersStore.getState().toggleFilterKeys(keys)(ids)
+  }
+  const toggleGroup = useAlertsOverviewFiltersStore(
+  state => state.toggleGroup
+  )
 
   return {
     resetFilters,
